@@ -94,7 +94,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{padding:10px 0;font-weight:600}
 #direction-detect .rn{margin:0 0 22px;padding:12px 16px;border-left:3px solid var(--coral);background:#ffffff14;font-size:16px}#direction-detect .note{color:#b9d2da}
 @media(max-width:820px){.dd,.vac{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="direction-detect"><div class="in">
+<section class="band" id="direction-detect" hidden><div class="in">
 <h2>Direction Detect: pickup in both directions</h2>
 <div class="dd"><div><h3>The challenge</h3><p>Vacuums typically have a solid bristle strip behind the brush roller that seals against the floor for stronger suction. That same strip blocks large debris when you pull the vacuum backward.</p></div>
 <div><h3>The solution</h3><p>I helped design and prototype a new bristle strip that seals on the forward stroke, then opens on the reverse to let debris in.</p></div></div>
@@ -313,7 +313,9 @@ $('pick').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.n)}
   const k=st.clientWidth/2000,[x0,y0,x1,y1]=HOT[n][2].map(v=>v*k),W=card.offsetWidth,H=card.offsetHeight,L=room.scrollLeft+8,R=room.scrollLeft+room.clientWidth-8,c=(a,b,v)=>Math.max(a,Math.min(b,v));
   const x=c(L,R-W,(x0+x1-W)/2),y=y0-10-H;
   card.style.left=x+'px';card.style.top=c(8,st.clientHeight-H-8,y)+'px';card.classList.add('on')};
- const open=n=>{hide();if(n!=='vacuum')pick(n);if(n==='vacuum')return $('direction-detect').scrollIntoView();const a=$('chillpill').querySelector('h2').getBoundingClientRect().top,b=$('chillpill').querySelector('.orbbox').getBoundingClientRect().bottom;scrollTo({top:scrollY+a-Math.max(14,(innerHeight-(b-a))/2)})};
+ // one product section at a time: the accessories, or Direction Detect after a click on the vacuum
+ const tab=v=>{$('direction-detect').hidden=!v;$('chillpill').hidden=v};if(location.hash==='#direction-detect'){tab(true);$('direction-detect').scrollIntoView()}
+ const open=n=>{hide();if(n!=='vacuum')pick(n);tab(n==='vacuum');if(n==='vacuum')return $('direction-detect').scrollIntoView();const a=$('chillpill').querySelector('h2').getBoundingClientRect().top,b=$('chillpill').querySelector('.orbbox').getBoundingClientRect().bottom;scrollTo({top:scrollY+a-Math.max(14,(innerHeight-(b-a))/2)})};
  const of=e=>e.target.closest('g[data-n]')?.dataset.n;
  sv.onpointerover=e=>{touch=e.pointerType==='touch';if(!touch){const n=of(e);n?show(n):hide()}};
  sv.onpointerleave=e=>{if(e.pointerType!=='touch')hide()};
