@@ -28,7 +28,7 @@ header .in{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-con
 header .in{flex-wrap:nowrap!important;align-items:flex-start!important}header .in>div{flex:1 1 auto;min-width:0}header nav{flex:none}h1{font-size:clamp(40px,5.4vw,60px);max-width:19em}header p+p{margin-top:2px!important}header p{max-width:none;margin-top:12px;text-wrap:balance;color:#cfe3e9;font-size:17px;line-height:1.5}
 nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{padding:10px 0;font-weight:600}
 .room,.under{width:min(100% - 2*max(5vw,16px),1240px,max(560px,(100svh - 262px)*16/9));margin-inline:auto}
-.room{overflow-x:auto;background:var(--deep);scrollbar-width:none;margin-top:28px;border-radius:24px}
+.room{overflow-x:auto;background:var(--deep);scrollbar-width:none;margin-top:28px;scroll-margin-top:24px;border-radius:24px}
 .stage{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size}
 .stage img{display:block;width:100%;height:100%}
 .hot{position:absolute;inset:0;width:100%;height:100%}
@@ -68,6 +68,11 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{padding:10px 0;font-weight:600}
 @media(max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){.cp{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1101px){#chillpill{padding-block:44px 34px}#chillpill h2{font-size:clamp(32px,2.7vw,40px)}#chillpill .intro{margin-top:8px;font-size:16px;line-height:1.5}
+#chillpill .cp{grid-template-columns:minmax(0,clamp(290px,100svh - 376px,640px)) minmax(0,1fr);margin-top:18px}#chillpill .pick{margin-bottom:18px}
+#chillpill .steps{margin-top:24px;gap:24px}#chillpill .steps li{border-top-width:2px;padding-top:10px}#chillpill .steps h3{font-size:17px}#chillpill .steps p{margin-top:5px;font-size:14.5px;line-height:1.42}
+#st dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 26px}#st dt{grid-row:1;font-size:16px}#st dd{grid-row:2;font-size:15px;line-height:1.42;margin-bottom:0}#st details{margin:4px 0 0}#st dl{padding-top:2px}#chillpill .item{padding-top:14px}#chillpill .item p{margin:7px 0}#chillpill .item .lead{font-size:17px}
+#chillpill .orbbox #how{top:14px;bottom:auto;left:auto;right:18px}}
 </style>
 <section class="band" id="chillpill"><div class="in">
 <h2>Shark ChillPill accessories</h2>
@@ -107,6 +112,9 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{padding:10px 0;font-weight:600}
 <p><a target="_blank" rel="noopener" href="https://www.sharkninja.com/shark-powerdetect-speed-clean-empty---luxe-collection-sagewood/IA3246GN.html">PowerDetect Speed</a></p></div></div>
 </div></section>
 
+<div class="more"><a href="#room" id="bk"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3.5 8.5L9 3l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the room to see more</a></div>
+<style>.more{display:flex;justify-content:center;padding:26px 16px 44px}.more a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 24px;border-radius:99px;background:var(--coral);color:#10272f;font-weight:700;text-decoration:none;border:0}.more a:hover{filter:brightness(1.06)}
+#about{background:light-dark(#e6eff2,#15313c);border-top:6px solid var(--coral)}</style>
 <style>.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 60px;margin-top:22px}.ab p+p{margin-top:14px}dl{margin:0}dt{font-weight:600}dd{margin:0 0 14px;color:var(--soft)}
 @media(max-width:820px){.ab{grid-template-columns:minmax(0,1fr)}}footer{background:var(--coral);color:#10272f;padding:26px max(5vw,16px);font-weight:600}footer .in{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}.me{display:block;width:min(100%,300px);height:auto;border-radius:20px;margin-top:28px}.ct{display:flex;flex-wrap:wrap;gap:8px 26px}footer a{color:inherit}.ab dd a{color:inherit;overflow-wrap:anywhere}</style>
 <section class="band" id="about"><div class="in"><h2>About</h2><div class="ab"><div>
@@ -315,7 +323,7 @@ $('pick').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.n)}
   card.style.left=x+'px';card.style.top=c(8,st.clientHeight-H-8,y)+'px';card.classList.add('on')};
  // one product section at a time: the accessories, or Direction Detect after a click on the vacuum
  const tab=v=>{$('direction-detect').hidden=!v;$('chillpill').hidden=v};if(location.hash==='#direction-detect'){tab(true);$('direction-detect').scrollIntoView()}
- const open=n=>{hide();if(n!=='vacuum')pick(n);tab(n==='vacuum');if(n==='vacuum')return $('direction-detect').scrollIntoView();const a=$('chillpill').querySelector('h2').getBoundingClientRect().top,b=$('chillpill').querySelector('.orbbox').getBoundingClientRect().bottom;scrollTo({top:scrollY+a-Math.max(14,(innerHeight-(b-a))/2)})};
+ const open=n=>{hide();if(n!=='vacuum')pick(n);tab(n==='vacuum');if(n==='vacuum')return $('direction-detect').scrollIntoView();const a=$('chillpill').querySelector('h2').getBoundingClientRect().top,b=$('chillpill').querySelector(innerWidth>1100?'.steps':'.orbbox').getBoundingClientRect().bottom;scrollTo({top:scrollY+a-Math.max(14,(innerHeight-(b-a))/2)})};
  const of=e=>e.target.closest('g[data-n]')?.dataset.n;
  sv.onpointerover=e=>{touch=e.pointerType==='touch';if(!touch){const n=of(e);n?show(n):hide()}};
  sv.onpointerleave=e=>{if(e.pointerType!=='touch')hide()};
